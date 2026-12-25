@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "path": { "title": "Sample path", "summary": "Multiplication in two lessons.", "flashcards": "sample_cards" },
+  "lessons": [
+    {
+      "id": "first",
+      "title": "What multiplying is",
+      "minutes": 2,
+      "body": [ { "h": "Adding the same number" }, { "p": "`3 x 9` is nine added three times." } ]
+    },
+    {
+      "id": "second",
+      "title": "The order does not matter",
+      "minutes": 3,
+      "body": [ { "ul": ["`3 x 9` is 27.", "`9 x 3` is 27."] } ]
+    }
+  ]
+}

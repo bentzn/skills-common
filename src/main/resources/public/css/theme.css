@@ -1,0 +1,32 @@
+/*
+ * The default theme: every colour, font, size and radius the pages use. A site overrides what it wants to change in
+ * site/site.css, which is loaded after this file.
+ * Author Claude/bentzn
+ * Copyright 2026 bentzn
+ * SPDX-License-Identifier: Apache-2.0
+ */
+:root {
+  --skills-font-sans: system-ui, sans-serif;
+  --skills-font-mono: ui-monospace, monospace;
+  --skills-font-size: 14px;
+  --skills-font-size-small: 12px;
+  --skills-font-size-large: 16px;
+  --skills-font-size-title: 18px;
+
+  --skills-fg: #202124;
+  --skills-fg-muted: #5f6368;
+  --skills-fg-disabled: #9aa0a6;
+  --skills-bg: #f3f4f5;
+  --skills-surface: #ffffff;
+  --skills-border: #d3d6d9;
+  --skills-accent: #1f6f78;
+  --skills-ok: #2e7d32;
+  --skills-bad: #c62828;
+
+  --skills-gap-small: 8px;
+  --skills-gap: 12px;
+  --skills-pad-card: 16px;
+  --skills-pad-page: 16px;
+  --skills-arc: 8px;
+  --skills-arc-card: 12px;
+}

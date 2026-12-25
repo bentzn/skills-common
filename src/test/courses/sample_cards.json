@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "course": { "title": "Sample cards", "group": "Sample group" },
+  "cards": [
+    {
+      "id": "c01",
+      "prompt": "3 x 9",
+      "choices": [
+        { "text": "27", "correct": true, "explanation": "Three nines." },
+        { "text": "24", "correct": false, "explanation": "That is 3 x 8." },
+        { "text": "18", "correct": false, "explanation": "That is 2 x 9." }
+      ],
+      "show": 3
+    }
+  ]
+}

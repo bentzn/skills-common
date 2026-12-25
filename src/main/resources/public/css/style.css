@@ -1,0 +1,417 @@
+/*
+ * Mobile first styles on the theme tokens of css/theme.css, which a site overrides in site/site.css.
+ * Every colour, font and radius is a --skills-* token, except the cyan of the echelon bar; tints are derived from tokens
+ * with color-mix().
+ * Author Claude/bentzn
+ * Copyright 2026 bentzn
+ * SPDX-License-Identifier: Apache-2.0
+ */
+:root {
+  /* every font size: the token times this */
+  --fs-scale: 1.2;
+  --tap: 52px;
+  --ok-tint: color-mix(in srgb, var(--skills-ok) 12%, var(--skills-surface));
+  --bad-tint: color-mix(in srgb, var(--skills-bad) 12%, var(--skills-surface));
+  --code-tint: color-mix(in srgb, var(--skills-fg) 9%, var(--skills-surface));
+  --echelon-bg: #00bcd4;
+}
+
+* { box-sizing: border-box; }
+/* no fixed height: body grows with the page, so the sticky top and bottom hold over its whole length */
+html, body { margin: 0; }
+body {
+  background: var(--skills-surface);
+  color: var(--skills-fg);
+  font-family: var(--skills-font-sans);
+  font-size: calc(var(--fs-scale) * var(--skills-font-size));
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+code {
+  font-family: var(--skills-font-mono, monospace);
+  font-size: 0.9em;
+  font-weight: 400;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+  background: var(--code-tint);
+  border: 1px solid var(--skills-border);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rt { width: 100%; }
+pre.code {
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--skills-gap-small) auto;
+  padding: var(--skills-gap-small) var(--skills-gap);
+  background: var(--code-tint);
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-arc);
+  text-align: left;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+pre.code code {
+  display: block;
+  font-size: 0.85em;
+  background: none;
+  border: 0;
+  padding: 0;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* top: the banner, when the site has one, then the header */
+#top {
+  padding-top: env(safe-area-inset-top);
+  background: var(--skills-bg);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+#banner {
+  padding: 2px var(--skills-gap);
+  background: var(--skills-bg);
+  color: var(--skills-fg-muted);
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-small));
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+#hdr {
+  display: flex;
+  align-items: center;
+  gap: var(--skills-gap-small);
+  /* the content lines up with the cards: #app is at most 640px wide, centred, padded by --skills-pad-page */
+  padding: var(--skills-gap-small) calc(max(0px, (100% - 640px) / 2) + var(--skills-pad-page));
+  border-bottom: 1px solid var(--skills-border);
+  background: var(--skills-bg);
+}
+#hdr button.icon { width: auto; justify-content: flex-start; }
+body.has-sub #hdr { border-bottom: none; }
+/* the line under the header: a lesson's title and position, aligned with the cards like #hdr */
+#sub {
+  padding: 0 calc(max(0px, (100% - 640px) / 2) + var(--skills-pad-page)) var(--skills-gap-small);
+  border-bottom: 1px solid var(--skills-border);
+  background: var(--skills-bg);
+}
+#sub h2 { margin: 0; font-size: calc(var(--fs-scale) * var(--skills-font-size-title)); line-height: 1.3; }
+/* below the title: the position, and beside it, when the lesson has recordings, the audio buttons; below it where the
+   two do not fit on one line */
+.sub-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--skills-gap-small); }
+.sub-foot p { flex: 1 0 auto; }
+#subTools { flex: none; margin-left: auto; }
+#subTools:empty { display: none; }
+#sub p { margin: 0; }
+#hdr h1 {
+  flex: 1;
+  margin: 0;
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-title));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#app {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--skills-pad-page);
+  display: flex;
+  flex-direction: column;
+  gap: var(--skills-gap);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--skills-border);
+  background: var(--skills-surface);
+  border-radius: var(--skills-arc);
+  min-height: var(--tap);
+  padding: var(--skills-gap) var(--skills-pad-card);
+  text-align: left;
+  width: 100%;
+}
+button:active { filter: brightness(0.95); }
+button.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+button.primary {
+  background: var(--skills-accent);
+  color: var(--skills-surface);
+  border-color: var(--skills-accent);
+  text-align: center;
+  font-weight: 600;
+}
+button[disabled] { color: var(--skills-fg-disabled); cursor: default; }
+button:focus { outline: none; }
+button:focus-visible { outline: 2px solid var(--skills-accent); outline-offset: 2px; }
+
+/* icons */
+.ico { display: inline-flex; width: 26px; height: 26px; flex: none; }
+.ico svg { width: 100%; height: 100%; }
+.ibtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  min-height: 56px;
+  padding: 0;
+}
+.ibtn.wide { width: 100%; }
+.ibtn.wide .ico { width: 32px; height: 32px; }
+.badge {
+  position: absolute;
+  top: calc(-1 * var(--skills-gap-small));
+  right: calc(-1 * var(--skills-gap-small));
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--skills-bad);
+  color: var(--skills-surface);
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-small));
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* the audio buttons of a lesson: single classes only, so that a site's rule on the same class wins (README.md) */
+.audio-controls { display: inline-flex; gap: var(--skills-gap-small); }
+.audio-btn { width: 52px; min-height: 44px; }
+@media (max-width: 480px) {
+  .audio-controls { gap: 4px; }
+  .audio-btn { width: 40px; }
+}
+
+/* bottom: the button bar, then the echelon bar */
+#foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+#bar {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  gap: var(--skills-gap);
+  width: 100%;
+  /* full width; the buttons line up with the cards, as in #hdr */
+  padding: var(--skills-gap-small) calc(max(0px, (100% - 640px) / 2) + var(--skills-pad-page)) calc(var(--skills-gap-small) + env(safe-area-inset-bottom));
+  background: var(--skills-bg);
+  border-top: 1px solid var(--skills-border);
+}
+body.has-echelon #bar { padding-bottom: var(--skills-gap-small); }
+#echelon {
+  padding: 3px var(--skills-gap) calc(3px + env(safe-area-inset-bottom));
+  background: var(--echelon-bg);
+  color: var(--skills-fg);
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-small));
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+[hidden] { display: none !important; }
+.counter {
+  text-align: center;
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-large));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--skills-surface);
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-arc-card);
+  padding: var(--skills-pad-card);
+}
+.muted { color: var(--skills-fg-muted); }
+.small { font-size: calc(var(--fs-scale) * var(--skills-font-size-small)); }
+
+/* topic list */
+.topic .title { font-weight: 600; display: block; font-size: calc(var(--fs-scale) * var(--skills-font-size-large)); }
+.topic .desc { color: var(--skills-fg-muted); font-size: calc(var(--fs-scale) * var(--skills-font-size-small)); display: block; margin-top: 2px; }
+
+/* question */
+.prompt {
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-title));
+  font-weight: 600;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre-wrap;
+}
+.choices { display: flex; flex-direction: column; gap: var(--skills-gap-small); }
+.choice { font-size: calc(var(--fs-scale) * var(--skills-font-size-large)); }
+.choice[disabled] { color: var(--skills-fg); }
+.choice.ok { background: var(--ok-tint); border-color: var(--skills-ok); }
+.choice.bad { background: var(--bad-tint); border-color: var(--skills-bad); }
+.choice.dim { color: var(--skills-fg-disabled); }
+.choice .why {
+  margin-top: var(--skills-gap-small);
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-small));
+  color: var(--skills-fg-muted);
+}
+.verdict { display: flex; justify-content: center; }
+.verdict .ico { width: 36px; height: 36px; }
+.verdict.ok { color: var(--skills-ok); }
+.verdict.bad { color: var(--skills-bad); }
+.explanation { text-align: center; font-size: calc(var(--fs-scale) * var(--skills-font-size)); }
+.ref {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--skills-gap-small);
+  color: var(--skills-accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ref:hover { text-decoration: underline; }
+.ref .ico { width: 18px; height: 18px; }
+
+/* summary */
+.score { text-align: center; }
+.score .pct {
+  font-size: calc(2 * var(--fs-scale) * var(--skills-font-size-title));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--skills-gap);
+}
+.row .mark { width: 26px; display: inline-flex; justify-content: center; font-weight: 700; flex: none; }
+.row .go .ico { width: 20px; height: 20px; }
+.row .mark.ok { color: var(--skills-ok); }
+.row .mark.bad { color: var(--skills-bad); }
+.row .mark.none { color: var(--skills-fg-muted); }
+.row .q { flex: 1; min-width: 0; }
+.row .q .a { color: var(--skills-fg-muted); font-size: calc(var(--fs-scale) * var(--skills-font-size-small)); display: block; }
+
+/* learning paths */
+.topic .meta { color: var(--skills-fg-muted); font-size: calc(var(--fs-scale) * var(--skills-font-size-small)); display: block; margin-top: var(--skills-gap-small); }
+.intro { display: flex; flex-direction: column; gap: var(--skills-gap-small); }
+.intro p { margin: 0; }
+.lessons { display: flex; flex-direction: column; gap: var(--skills-gap-small); }
+a.lesson-link {
+  color: inherit;
+  text-decoration: none;
+  background: var(--skills-surface);
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-arc);
+  min-height: var(--tap);
+  padding: var(--skills-gap) var(--skills-pad-card);
+}
+a.lesson-link:active { filter: brightness(0.95); }
+a.lesson-link:focus { outline: none; }
+a.lesson-link:focus-visible { outline: 2px solid var(--skills-accent); outline-offset: 2px; }
+.lesson-link .title { font-weight: 600; display: block; }
+.num {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--code-tint);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.num .ico { width: 18px; height: 18px; }
+
+/* lesson */
+.lesson { display: flex; flex-direction: column; gap: var(--skills-gap); line-height: 1.6; }
+.lesson h3 { margin: var(--skills-gap) 0 0; font-size: calc(var(--fs-scale) * var(--skills-font-size-large)); line-height: 1.3; }
+.lesson p, .lesson ul { margin: 0; }
+.lesson ul { padding-left: 1.3em; }
+.lesson li + li { margin-top: var(--skills-gap-small); }
+/* reading aloud: the block being read */
+.lesson .speaking {
+  background: var(--code-tint);
+  border-radius: var(--skills-arc);
+  box-shadow: 0 0 0 var(--skills-gap-small) var(--code-tint);
+}
+
+/* the shadow page of a lesson, shown on LAB and on a loopback host only: each section with its own recording */
+.check-link { align-self: flex-end; color: var(--skills-accent); }
+.check { display: flex; flex-direction: column; gap: var(--skills-gap-small); }
+.check.playing { border-color: var(--skills-accent); box-shadow: 0 0 0 1px var(--skills-accent); }
+/* the play button of the block whose recording is playing */
+.check.playing .ibtn.play { color: var(--skills-ok); border-color: var(--skills-ok); background: var(--ok-tint); }
+.check-head { display: flex; align-items: center; gap: var(--skills-gap-small); }
+.check-head .spacer { flex: 1; }
+.check-head .ibtn { width: 52px; min-height: 44px; }
+.check .lesson h3 { margin-top: 0; }
+.check .spoken {
+  margin: 0;
+  padding-top: var(--skills-gap-small);
+  border-top: 1px solid var(--skills-border);
+  color: var(--skills-fg-muted);
+}
+.check .spoken .label { font-weight: 600; }
+.check.done { border-color: var(--skills-ok); }
+.check .note { display: flex; flex-direction: column; gap: var(--skills-gap-small); }
+.check .earlier { margin: 0; color: var(--skills-bad); }
+.check textarea.comment, dialog.edits textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--skills-surface);
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-arc);
+  padding: var(--skills-gap-small);
+  resize: vertical;
+}
+.check .ok { display: inline-flex; align-items: center; gap: var(--skills-gap-small); font-weight: 600; }
+.check .ok input { width: 22px; height: 22px; margin: 0; }
+.note-foot { display: flex; align-items: center; gap: var(--skills-gap); }
+.note-foot .spacer { flex: 1; }
+.note-foot button { width: auto; min-height: 44px; padding: 0 var(--skills-pad-card); }
+button.get-edits { text-align: center; }
+button.get-edits.all-ok { background: var(--skills-ok); border-color: var(--skills-ok); }
+dialog.edits {
+  width: min(640px, 92vw);
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-arc-card);
+  padding: var(--skills-pad-card);
+  background: var(--skills-surface);
+  color: var(--skills-fg);
+}
+dialog.edits p { margin: 0 0 var(--skills-gap-small); }
+dialog.edits textarea { font-family: var(--skills-font-mono, monospace); font-size: 0.8em; margin-bottom: var(--skills-gap-small); }
+
+.error { color: var(--skills-bad); }
+
+/* the notice about the statistics cookie, above the button bar */
+#notice {
+  display: flex;
+  align-items: center;
+  gap: var(--skills-gap);
+  padding: var(--skills-gap-small) calc(max(0px, (100% - 640px) / 2) + var(--skills-pad-page));
+  background: var(--skills-bg);
+  border-top: 1px solid var(--skills-border);
+  font-size: calc(var(--fs-scale) * var(--skills-font-size-small));
+}
+#notice p { margin: 0; flex: 1; }
+#notice button { width: auto; min-height: 44px; padding: 0 var(--skills-pad-card); }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  What SpotBugs does not report here.
+  Author Claude/bentzn
+  Copyright 2026 bentzn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<FindBugsFilter>
+  <!-- The stores are beans, shared on purpose: a controller keeps the very object it is given. -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+    <Class name="~com\.bentzn\.skills\.common\.(\w+Controller|\w+Store)"/>
+  </Match>
+</FindBugsFilter>

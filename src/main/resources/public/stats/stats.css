@@ -1,0 +1,48 @@
+/*
+ * Usage statistics page, on the theme tokens of css/theme.css.
+ * Author Claude/bentzn
+ * Copyright 2026 bentzn
+ * SPDX-License-Identifier: Apache-2.0
+ */
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: var(--skills-pad-page);
+  background: var(--skills-surface);
+  color: var(--skills-fg);
+  font-family: var(--skills-font-sans);
+  font-size: var(--skills-font-size);
+  line-height: 1.4;
+}
+h1 { font-size: var(--skills-font-size-title); margin: 0 0 var(--skills-gap); }
+h2 { font-size: var(--skills-font-size-large); margin: calc(2 * var(--skills-gap)) 0 var(--skills-gap-small); }
+h3 { font-size: var(--skills-font-size); margin: var(--skills-gap) 0 var(--skills-gap-small); }
+form { display: flex; flex-wrap: wrap; gap: var(--skills-gap); align-items: end; }
+label { display: flex; flex-direction: column; gap: 2px; color: var(--skills-fg-muted); font-size: var(--skills-font-size-small); }
+input, button {
+  font: inherit;
+  color: var(--skills-fg);
+  padding: var(--skills-gap-small) var(--skills-gap);
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-arc);
+  background: var(--skills-surface);
+}
+button { background: var(--skills-accent); color: var(--skills-surface); border-color: var(--skills-accent); font-weight: 600; cursor: pointer; }
+.muted { color: var(--skills-fg-muted); }
+.tiles { display: flex; flex-wrap: wrap; gap: var(--skills-gap); }
+.tile {
+  flex: 1 1 140px;
+  border: 1px solid var(--skills-border);
+  border-radius: var(--skills-arc-card);
+  padding: var(--skills-pad-card);
+  background: var(--skills-bg);
+}
+.tile .num { font-size: var(--skills-font-size-title); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile .lbl { color: var(--skills-fg-muted); font-size: var(--skills-font-size-small); }
+table { border-collapse: collapse; width: 100%; margin-bottom: var(--skills-gap); }
+th, td { text-align: left; padding: 4px var(--skills-gap-small); border-bottom: 1px solid var(--skills-border); vertical-align: top; }
+th { color: var(--skills-fg-muted); font-weight: 600; font-size: var(--skills-font-size-small); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { display: inline-block; height: 0.8em; background: var(--skills-accent); border-radius: 2px; vertical-align: middle; }
+.error { color: var(--skills-bad); }
